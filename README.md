@@ -27,3 +27,5 @@ If the deployment target is not the root path (/), set the environment variable 
 ```shell
 BASE_PATH=/nzinclopedia npm run build
 ```
+
+The source code is licensed under MIT license and data is licensed under CC BY 4.0 license.
