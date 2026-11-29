@@ -1,4 +1,9 @@
-import {CheckOutlined, ExportOutlined, LoadingOutlined, PercentageOutlined} from '@ant-design/icons'
+import {
+    CheckOutlined,
+    LoadingOutlined,
+    PercentageOutlined,
+    SearchOutlined
+} from '@ant-design/icons'
 import type {InputRef, TableColumnType} from 'antd'
 import {Button, Flex, Input, InputNumber, Progress, Result, Space, Spin, Table, Tag} from 'antd'
 import Papa, {type ParseResult} from 'papaparse'
@@ -7,6 +12,20 @@ import _, {camelCase} from 'lodash'
 import type {PredictionDetails} from './types.ts'
 import type {InputNumberRef} from '@rc-component/input-number'
 import MolstarViewer from './MolstarViewer.tsx'
+import concatIonPDB from "./concatIonPDB.ts";
+
+const downloadPDB = async (details: PredictionDetails)=> {
+    const pdb = await concatIonPDB(details)
+    const blob = new Blob([pdb], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${details.uniprot}_${details.coord.join('_')}.pdb`;
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+}
 
 const percentageColors = [
     '#FF0000',
@@ -100,8 +119,10 @@ const DataTable = ({darkMode}: {darkMode: boolean}) => {
             key: 'uniprot',
             dataIndex: 'uniprot',
             title: 'UniProt Accession',
+            render: value => <a href={`https://www.uniprot.org/uniprotkb/${value}/entry`} target='_blank'>{value}</a>,
             sorter: (a, b) => a.uniprot.localeCompare(b.uniprot),
             width: 220,
+            filterIcon: <SearchOutlined/>,
             filterDropdown: ({confirm, setSelectedKeys}) =>
                 <div style={{padding: 10}}>
                     <Input.Search
@@ -190,7 +211,10 @@ const DataTable = ({darkMode}: {darkMode: boolean}) => {
         {
             key: 'actions',
             render: (_: unknown, details: PredictionDetails) =>
-                <Button icon={<ExportOutlined />} onClick={() => setModalDetails(details)}>3D View</Button>
+                <Flex gap="small">
+                    <Button onClick={() => setModalDetails(details)}>View</Button>
+                    <Button onClick={() => downloadPDB(details)}>Download</Button>
+                </Flex>
         }
     ]
 
