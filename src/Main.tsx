@@ -56,17 +56,32 @@ const Main = () => {
                         </div>
                         <DataTable darkMode={darkMode}/>
                         <div id="info-bottom">
+                            <h1>Citing N-Zinclopedia</h1>
                             <p>
-                                Data aggregation procedure: Mechtinger, G., Axel, G., Marcellino, L., M. Bowman, A., Slusky, J., & Ben-Tal, N. (2026). N-Zinclopedia: A database of predicted transition metal-binding sites and metalloenzymes. <i>bioRxiv</i>, 2026-10.
+                                If you use N-Zinclopedia in your work, please cite: Mechtinger, Gilad, et al. "N-Zinclopedia: A database of predicted transition metal-binding sites and metalloenzymes." <i>bioRxiv</i> (2026): 2026-10.
                                 <a href="https://doi.org/10.64898/2026.10.18.759936" target="_blank">https://doi.org/10.64898/2026.10.18.759936</a>
                             </p>
+                            <h1>Structure Sources</h1>
                             <p>
-                                <strong>ZingSight %</strong> is the predicted probability of metal binding at this site - Mechtinger, G., Axel, G., Kolodny, R., & Ben‐Tal, N. (2025). Interpretable prediction of zinc ion location in proteins with ZincSight. <i>Protein Science</i>, 34(11), e70350.&nbsp;
+                                <strong>TED putative novel folds, MDH H-like β-propeller, Rossmann, and TIM barrel</strong>: Lau, Andy M., et al. "Exploring structural diversity across the protein universe with The Encyclopedia of Domains." <i>Science</i> 386.6721 (2024): eadq4946.
+                                <a href="https://doi.org/10.1126/science.adq4946" target="_blank">https://doi.org/10.1126/science.adq4946</a>
+                            </p>
+                            <p>
+                                <strong>Dark Proteome</strong>: Barrio-Hernandez, Inigo, et al. "Clustering predicted structures at the scale of the known protein universe." <i>Nature</i> 622.7983 (2023): 637-645.
+                                <a href="https://doi.org/10.1038/s41586-023-06510-w" target="_blank">https://doi.org/10.1038/s41586-023-06510-w</a>
+                            </p>
+                            <h1>Scoring Metrics</h1>
+                            <p>
+                                <strong>ZingSight %</strong> is the predicted probability of metal binding at this site: Mechtinger, Gilad, et al. "Interpretable prediction of zinc ion location in proteins with ZincSight." <i>Protein Science</i> 34.11 (2025): e70350.
                                 <a href="https://doi.org/10.1002/pro.70350" target="_blank">https://doi.org/10.1002/pro.70350</a>
                             </p>
                             <p>
-                                <strong>MAHOMES II</strong> is used to predict whether the site is catalytic - Feehan, R., Copeland, M., Franklin, M. W., & Slusky, J. S. (2023). MAHOMES II: A webserver for predicting if a metal binding site is enzymatic. <i>Protein Science</i>, 32(4), e4626.
+                                <strong>MAHOMES II</strong> is used to predict whether the site is catalytic: Feehan, Ryan, et al. "MAHOMES II: A webserver for predicting if a metal binding site is enzymatic." <i>Protein Science</i> 32.4 (2023): e4626.
                                 <a href="https://doi.org/10.1002/pro.4626" target="_blank">https://doi.org/10.1002/pro.4626</a>
+                            </p>
+                            <h1>License</h1>
+                            <p>
+                                N-Zinclopedia dataset is available under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. The N-Zinclopedia <a href="https://github.com/BenTalLab/nzinclopedia" target="_blank">website code</a> is available under the <a href="https://github.com/BenTalLab/nzinclopedia/blob/main/LICENSE" target="_blank">MIT License</a>.
                             </p>
                         </div>
                     </Layout.Content>

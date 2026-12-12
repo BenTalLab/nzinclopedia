@@ -43,7 +43,7 @@ const sources = [
     'MDH H-like β-propeller',
     'Rossmann',
     'TIM barrel',
-    'TED'
+    'TED putative novel folds'
 ]
 
 const DataTable = ({darkMode}: {darkMode: boolean}) => {
