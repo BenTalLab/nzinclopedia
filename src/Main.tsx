@@ -72,7 +72,7 @@ const Main = () => {
                             </p>
                             <h1>Scoring Metrics</h1>
                             <p>
-                                <strong>ZingSight %</strong> is the predicted probability of metal binding at this site: Mechtinger, Gilad, et al. "Interpretable prediction of zinc ion location in proteins with ZincSight." <i>Protein Science</i> 34.11 (2025): e70350.
+                                <strong>ZincSight %</strong> is the predicted probability of metal binding at this site: Mechtinger, Gilad, et al. "Interpretable prediction of zinc ion location in proteins with ZincSight." <i>Protein Science</i> 34.11 (2025): e70350.
                                 <a href="https://doi.org/10.1002/pro.70350" target="_blank">https://doi.org/10.1002/pro.70350</a>
                             </p>
                             <p>
